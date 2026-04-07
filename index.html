@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare Analytics System</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #dbeafe, #eef2f7);
+}
+
+/* LOGIN PAGE */
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3') no-repeat center/cover;
+}
+
+.login-box {
+  background: rgba(255,255,255,0.95);
+  padding: 40px;
+  width: 350px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  color: #1e3a8a;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.login-box button:hover {
+  opacity: 0.9;
+}
+
+/* DASHBOARD */
+.dashboard {
+  display: none;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 230px;
+  background: #0f172a;
+  color: white;
+  height: 100%;
+  position: fixed;
+  padding-top: 20px;
+}
+
+.sidebar h3 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px 20px;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  background: #1e293b;
+  color: white;
+}
+
+/* MAIN */
+.main {
+  margin-left: 230px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* TOPBAR */
+.topbar {
+  background: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logout-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.card img {
+  width: 50px;
+  margin-bottom: 10px;
+}
+
+/* DASHBOARD FRAME */
+iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-container" id="loginPage">
+  <div class="login-box">
+    <h2>🏥 MediCare Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboardPage">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>🏥 MediCare</h3>
+    <a href="#">Dashboard</a>
+    <a href="#">Patients</a>
+    <a href="#">Departments</a>
+    <a href="#">Reports</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <h3>Hospital Analytics Dashboard</h3>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="cards">
+      <div class="card">
+        <img src="https://img.icons8.com/color/96/hospital-room.png"/>
+        <h4>Beds Occupancy</h4>
+        <p>92%</p>
+      </div>
+
+      <div class="card">
+        <img src="https://img.icons8.com/color/96/doctor-male.png"/>
+        <h4>Total Doctors</h4>
+        <p>120+</p>
+      </div>
+
+      <div class="card">
+        <img src="https://img.icons8.com/color/96/patient.png"/>
+        <h4>Patients Today</h4>
+        <p>350+</p>
+      </div>
+
+      <div class="card">
+        <img src="https://img.icons8.com/color/96/ambulance.png"/>
+        <h4>Emergency Cases</h4>
+        <p>45</p>
+      </div>
+    </div>
+
+    <!-- IFRAME DASHBOARD -->
+    <iframe src="https://ap2.ca.analytics.ibm.com/bi/?perspective=dashboard&pathRef=.my_folders%2FNew%2Bdashboard&closeWindowOnLastView=true&ui_appbar=false&ui_navbar=false&shareMode=embedded&action=view&mode=dashboard&subView=model0000019d58dda8fa_00000000&nav_filter=true"></iframe>
+
+  </div>
+</div>
+
+<script>
+function login() {
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if (user === "admin" && pass === "1234") {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "block";
+  } else {
+    alert("Invalid login");
+  }
+}
+
+function logout() {
+  document.getElementById("dashboardPage").style.display = "none";
+  document.getElementById("loginPage").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
